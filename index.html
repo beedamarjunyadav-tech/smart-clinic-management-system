@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Health Clinic</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>City Health Clinic</h1>
+    <p>Simple Clinic &amp; Queue Management System</p>
+  </header>
+
+  <nav aria-label="Main Navigation">
+    <ul>
+      <li><a href="#doctors">Doctors</a></li>
+      <li><a href="#register">Register</a></li>
+      <li><a href="#booking">Book Appointment</a></li>
+      <li><a href="#walkin">Walk-in</a></li>
+      <li><a href="#queue">Live Queue</a></li>
+      <li><a href="#schedule">Daily Schedule</a></li>
+      <li><a href="#history">Patient History</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- 1. Doctor Profiles -->
+    <section id="doctors">
+      <h2>1. Doctor Profiles</h2>
+      <section id="doctor-list"></section>
+    </section>
+
+    <!-- 2. Patient Registration -->
+    <section id="register">
+      <h2>2. Patient Registration</h2>
+      <form id="reg-form">
+        <fieldset>
+          <legend>Register Patient</legend>
+          <label for="reg-name">Full Name:</label>
+          <input type="text" id="reg-name" required placeholder="Patient Name">
+          <label for="reg-phone">Phone Number:</label>
+          <input type="tel" id="reg-phone" required placeholder="Phone Number">
+          <label for="reg-age">Age:</label>
+          <input type="number" id="reg-age" required placeholder="Age">
+          <label for="reg-gender">Gender:</label>
+          <select id="reg-gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+          <button type="submit">Register Patient</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- 3. Appointment Scheduling & Slot Availability -->
+    <section id="booking">
+      <h2>3. Book Appointment</h2>
+      <form id="book-form">
+        <fieldset>
+          <legend>Book Appointment Slot</legend>
+          <label for="book-patient">Patient:</label>
+          <select id="book-patient" required></select>
+          <label for="book-doctor">Doctor:</label>
+          <select id="book-doctor" required></select>
+          <label for="book-date">Date:</label>
+          <input type="date" id="book-date" required>
+          <label for="book-slot">Available Slot:</label>
+          <select id="book-slot" required></select>
+          <small id="slot-status">Select doctor &amp; date to see open slots.</small>
+          <label for="book-reason">Reason:</label>
+          <input type="text" id="book-reason" required placeholder="Symptoms or checkup">
+          <button type="submit">Book Slot</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- 4. Walk-in Token Generation -->
+    <section id="walkin">
+      <h2>4. Walk-In Token</h2>
+      <form id="walkin-form">
+        <fieldset>
+          <legend>Generate Walk-in Token</legend>
+          <label for="walkin-name">Patient Name:</label>
+          <input type="text" id="walkin-name" required placeholder="Name">
+          <label for="walkin-doctor">Assign Doctor:</label>
+          <select id="walkin-doctor" required></select>
+          <button type="submit">Generate Token</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- 5. Live Queue & Appointment Status -->
+    <section id="queue">
+      <h2>5. Live Patient Queue</h2>
+      <article class="queue-status">
+        <p><strong>Now Serving:</strong> <output id="serving-info">None</output></p>
+        <p><strong>Next in Line:</strong> <output id="next-info">None</output></p>
+        <button type="button" id="btn-call-next">Call Next Patient</button>
+        <button type="button" id="btn-complete-visit">Complete Visit</button>
+      </article>
+      <table>
+        <caption>Current Live Queue</caption>
+        <thead>
+          <tr>
+            <th scope="col">Token</th>
+            <th scope="col">Patient</th>
+            <th scope="col">Doctor</th>
+            <th scope="col">Type</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="queue-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- 6. Daily Schedule, Search and Filtering -->
+    <section id="schedule">
+      <h2>6. Daily Schedule &amp; Search</h2>
+      <form role="search" id="filter-form">
+        <label for="search-input">Search Patient / Token:</label>
+        <input type="search" id="search-input" placeholder="Type name or token...">
+        <label for="filter-doc">Filter Doctor:</label>
+        <select id="filter-doc"></select>
+      </form>
+      <table>
+        <caption>Today's Schedule</caption>
+        <thead>
+          <tr>
+            <th scope="col">Token</th>
+            <th scope="col">Patient</th>
+            <th scope="col">Doctor</th>
+            <th scope="col">Time</th>
+            <th scope="col">Reason</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="schedule-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- 7. Patient History -->
+    <section id="history">
+      <h2>7. Patient History</h2>
+      <label for="history-patient">Select Patient:</label>
+      <select id="history-patient"></select>
+      <article id="history-box">
+        <h3>Visit History</h3>
+        <ul id="history-list">
+          <li>Select a patient to see history.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p><p><strong>City Health Clinic Management System</strong></p>
+    
+    <!-- Semantic Contact & Address Section -->
+    <address>
+      <p>📍 <strong>Address:</strong> RTC busstand, Near MBD Mall, jalandhar (144001),Punjab</p>
+      <p>📞 <strong>Phone:</strong> <a href="tel:+919603358478">+91 9603358478</a> / <a href="tel:+08012345678">080-1234-5678</a></p>
+      <p>✉️ <strong>Email:</strong> <a href="mailto:contact@cityhealthclinic.com">contact@cityhealthclinic.com</a></p>
+      <p>🕒 <strong>Hours:</strong> <time>Mon - Sat: 08:30 AM - 08:00 PM</time> | <time>Sunday: Closed</time></p>
+    </address>
+    <p><small>&copy; 2026 City Health Clinic &bull; Simple &amp; Fast</small></p></p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
